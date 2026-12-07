@@ -33,7 +33,10 @@ export default function CTA() {
         <div className="flex flex-col items-center text-center">
           <h2 className="mt-16 mb-4 w-full space-y-2 px-3 text-[32px] text-foreground leading-tight tracking-tight [-webkit-text-stroke:0.4px_currentColor] sm:px-6 sm:text-4xl sm:[-webkit-text-stroke:0] md:px-0 md:text-5xl lg:text-7xl">
             <motion.span {...fadeUp(0)} className="block whitespace-nowrap">
-              Agents that <span className="text-orange-800">outperform</span>
+              Agents that{" "}
+              <span className="inline-block px-1.5 pb-[0.05em] leading-[1.15] text-orange-800 [background-image:radial-gradient(circle,#fdba74_0.9px,transparent_0.9px)] [background-size:4px_4px]">
+                outperform
+              </span>
             </motion.span>
             <motion.span {...fadeUp(0.12)} className="block whitespace-nowrap">
               your entire roadmap.
