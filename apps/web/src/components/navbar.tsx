@@ -35,7 +35,7 @@ export default function Navbar() {
             src="/app/logo-light.svg"
             alt=""
             width={60}
-            height={60}
+            height={37}
             aria-hidden="true"
             className="dark:hidden"
           />
@@ -43,7 +43,7 @@ export default function Navbar() {
             src="/app/logo-dark.svg"
             alt=""
             width={60}
-            height={60}
+            height={37}
             aria-hidden="true"
             className="hidden dark:block"
           />

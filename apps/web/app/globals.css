@@ -203,5 +203,7 @@
   }
   html {
     @apply font-mono;
+    /* Motion's useScroll expects non-static scroll containers. */
+    position: relative;
   }
 }

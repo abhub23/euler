@@ -20,7 +20,7 @@ export default function Footer() {
                 src="/app/logo-dark.svg"
                 alt=""
                 width={60}
-                height={60}
+                height={37}
                 aria-hidden="true"
               />
               <span className="font-bold text-2xl text-[#e8e6e3] tracking-tight">Euler</span>

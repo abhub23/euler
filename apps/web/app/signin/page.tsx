@@ -51,7 +51,7 @@ export default function Page() {
                 src="/app/logo-light.svg"
                 alt=""
                 width={60}
-                height={60}
+                height={37}
                 aria-hidden="true"
                 className="dark:hidden"
               />
@@ -59,7 +59,7 @@ export default function Page() {
                 src="/app/logo-dark.svg"
                 alt=""
                 width={60}
-                height={60}
+                height={37}
                 aria-hidden="true"
                 className="hidden dark:block"
               />
