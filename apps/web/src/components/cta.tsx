@@ -11,6 +11,15 @@ import { Button } from "@/components/ui/button";
 // Same easing curve as the purge.ai hero: a soft, fast-out "rise into place".
 const FADE_UP_EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
 
+const FLICKER_PIXELS = [
+  { left: "5%", top: "26%", size: "0.05em", delay: "-0.3s", duration: "1.6s", color: "bg-orange-300" },
+  { left: "20%", top: "68%", size: "0.04em", delay: "-1.1s", duration: "2.2s", color: "bg-orange-400" },
+  { left: "36%", top: "16%", size: "0.045em", delay: "-0.7s", duration: "1.4s", color: "bg-orange-300" },
+  { left: "55%", top: "62%", size: "0.055em", delay: "-1.8s", duration: "2.6s", color: "bg-orange-400" },
+  { left: "75%", top: "22%", size: "0.04em", delay: "-1.2s", duration: "1.9s", color: "bg-orange-300" },
+  { left: "93%", top: "54%", size: "0.05em", delay: "-2s", duration: "1.7s", color: "bg-orange-400" },
+];
+
 export default function CTA() {
   const reduceMotion = useReducedMotion();
 
@@ -34,7 +43,22 @@ export default function CTA() {
           <h2 className="mt-16 mb-4 w-full space-y-2 px-3 text-[32px] text-foreground leading-tight tracking-tight [-webkit-text-stroke:0.4px_currentColor] sm:px-6 sm:text-4xl sm:[-webkit-text-stroke:0] md:px-0 md:text-5xl lg:text-7xl">
             <motion.span {...fadeUp(0)} className="block whitespace-nowrap">
               Agents that{" "}
-              <span className="inline-block px-1.5 pb-[0.05em] leading-[1.15] text-orange-800 [background-image:radial-gradient(circle,#fdba74_0.9px,transparent_0.9px)] [background-size:4px_4px]">
+              <span className="relative isolate inline-block px-1.5 pb-[0.05em] leading-[1.15] text-orange-800 [background-image:radial-gradient(circle,#fdba74_0.9px,transparent_0.9px)] [background-size:4px_4px]">
+                {FLICKER_PIXELS.map((pixel) => (
+                  <span
+                    key={`${pixel.left}-${pixel.top}`}
+                    aria-hidden
+                    className={`absolute -z-10 animate-[pixel-blink_1.6s_step-end_infinite] motion-reduce:hidden ${pixel.color}`}
+                    style={{
+                      left: pixel.left,
+                      top: pixel.top,
+                      width: pixel.size,
+                      height: pixel.size,
+                      animationDelay: pixel.delay,
+                      animationDuration: pixel.duration,
+                    }}
+                  />
+                ))}
                 outperform
               </span>
             </motion.span>
