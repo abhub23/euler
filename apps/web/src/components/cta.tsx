@@ -1,57 +1,47 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 // import Image from "next/image";
 import Link from "next/link";
 import HeroFlame from "@/components/effects/flame/hero-flame";
 import { Button as GlazeButton } from "@/components/glaze/ui/button";
 import { Button } from "@/components/ui/button";
 
+// Same easing curve as the purge.ai hero: a soft, fast-out "rise into place".
+const FADE_UP_EASE = [0.22, 1, 0.36, 1] as [number, number, number, number];
+
 export default function CTA() {
+  const reduceMotion = useReducedMotion();
+
+  const fadeUp = (delay: number) =>
+    reduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 24 },
+          animate: { opacity: 1, y: 0 },
+          transition: {
+            delay,
+            duration: 0.7,
+            ease: FADE_UP_EASE,
+          },
+        };
+
   return (
     <section className="relative overflow-x-clip px-0 pt-32 md:px-6">
       <div className="relative z-10 mx-auto w-full max-w-7xl">
         <div className="flex flex-col items-center text-center">
-          <h2 className="mt-16 mb-4 w-full space-y-2 px-3 text-[32px] text-foreground leading-tight tracking-tight sm:px-6 sm:text-4xl md:px-0 md:text-5xl lg:text-7xl">
-            <span className="block overflow-hidden">
-              <motion.span
-                initial={{ y: "100%", filter: "blur(2px)" }}
-                animate={{ y: 0, filter: "blur(0px)" }}
-                transition={{
-                  delay: 0.1,
-                  ease: "easeInOut",
-                  duration: 0.6,
-                }}
-                className="block whitespace-nowrap"
-              >
-                Agents that <span className="text-orange-800">outperform</span>
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden">
-              <motion.span
-                initial={{ y: "100%", filter: "blur(2px)" }}
-                animate={{ y: 0, filter: "blur(0px)" }}
-                transition={{
-                  delay: 0.25,
-                  ease: "easeInOut",
-                  duration: 0.6,
-                }}
-                className="block whitespace-nowrap"
-              >
-                your entire roadmap.
-              </motion.span>
-            </span>
+          <h2 className="mt-16 mb-4 w-full space-y-2 px-3 text-[32px] text-foreground leading-tight tracking-tight [-webkit-text-stroke:0.4px_currentColor] sm:px-6 sm:text-4xl sm:[-webkit-text-stroke:0] md:px-0 md:text-5xl lg:text-7xl">
+            <motion.span {...fadeUp(0)} className="block whitespace-nowrap">
+              Agents that <span className="text-orange-800">outperform</span>
+            </motion.span>
+            <motion.span {...fadeUp(0.12)} className="block whitespace-nowrap">
+              your entire roadmap.
+            </motion.span>
           </h2>
 
           <motion.p
-            initial={{ y: 20, opacity: 0, filter: "blur(4px)" }}
-            animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-            transition={{
-              delay: 0.6,
-              ease: "easeInOut",
-              duration: 0.8,
-            }}
+            {...fadeUp(0.24)}
             className="mb-6 max-w-xl px-6 text-muted-foreground md:px-0 lg:text-xl"
           >
             Skip the setup. Skip the boilerplate.
@@ -60,13 +50,7 @@ export default function CTA() {
           </motion.p>
 
           <motion.div
-            initial={{ y: 20, opacity: 0, filter: "blur(4px)" }}
-            animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-            transition={{
-              delay: 0.7,
-              ease: "easeInOut",
-              duration: 0.8,
-            }}
+            {...fadeUp(0.36)}
             className="relative z-10 flex flex-row items-center gap-4 px-6 sm:w-auto md:px-0 lg:gap-8"
           >
             {/* Previous "Start building" button — uncomment this and comment out the glaze version to switch back:
