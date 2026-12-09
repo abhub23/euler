@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Euler - /about",
+  title: "About Euler",
+  description:
+    "Learn about Euler's approach to helping teams turn scattered information into clear next steps—with AI agents and human judgment working together.",
   alternates: {
     canonical: "/about",
   },
