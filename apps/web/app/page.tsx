@@ -10,6 +10,7 @@ import { LogoCluster } from "@/components/logo-cluster";
 import { SiteMap } from "@/components/map";
 import Navbar from "@/components/navbar";
 import { Heading } from "@/components/text";
+import { DataFlowVisual } from "@/components/data-flow-visual";
 import { APP_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -34,9 +35,11 @@ function BentoSection() {
           title="Get perfect clarity"
           description="AI agents turn complex workflows into clear, actionable insights, so your team can make better decisions faster."
           graphic={
-            <div className="h-80 bg-[url(/screenshots/profile.png)] bg-position-[left_-109px_top_-112px] bg-size-[1000px_560px] bg-no-repeat dark:hue-rotate-180 dark:invert" />
+            <div className="size-full">
+              <DataFlowVisual />
+            </div>
           }
-          fade={["bottom"]}
+          graphicClassName="mt-6 aspect-[4/3] sm:aspect-[16/10]"
           className="max-lg:rounded-t-4xl lg:col-span-3 lg:rounded-tl-4xl"
         />
         <BentoCard

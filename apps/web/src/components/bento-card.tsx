@@ -9,9 +9,11 @@ export function BentoCard({
   title,
   description,
   graphic,
+  graphicClassName,
   fade = [],
 }: {
   className?: string;
+  graphicClassName?: string;
   eyebrow: React.ReactNode;
   title: React.ReactNode;
   description: React.ReactNode;
@@ -31,7 +33,7 @@ export function BentoCard({
         "dark:bg-background dark:shadow-none dark:ring-white/10"
       )}
     >
-      <div className="relative h-80 shrink-0">
+      <div className={clsx("relative shrink-0", graphicClassName ?? "h-80")}>
         {graphic}
         {fade.includes("top") && (
           <div className="absolute inset-0 bg-linear-to-b from-white to-50% dark:from-background" />
