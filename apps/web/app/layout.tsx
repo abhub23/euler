@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Roboto_Mono } from "next/font/google";
 import { fd } from "@/lib/font";
-import { APP_URL, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+import { APP_URL, OG_IMAGE, OPEN_GRAPH, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import "./globals.css";
 import "@/components/glaze/styles.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -50,31 +50,16 @@ export const metadata: Metadata = {
 
   publisher: "Abdullah Mukri",
 
-  openGraph: {
-    title: "Euler",
-    description:
-      "Euler is a battle tested AI assistant designed and developed to help devs manage and review their PRs efficiently",
-    siteName: SITE_NAME,
-
-    images: [
-      {
-        url: `${APP_URL}/og-image.png`,
-        width: 1200,
-        height: 630,
-      },
-    ],
-    type: "website",
-  },
+  openGraph: OPEN_GRAPH,
 
   twitter: {
-    site: APP_URL,
+    card: "summary_large_image",
+    site: "@abdullah_twt23",
     creator: "@abdullah_twt23",
     title: "Euler",
     description:
       "Euler is a battle tested AI assistant designed and developed to help devs manage and review their PRs efficiently",
-    images: {
-      url: `${APP_URL}/og-image.png`,
-    },
+    images: [OG_IMAGE],
   },
 
   appLinks: {

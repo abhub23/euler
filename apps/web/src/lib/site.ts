@@ -1,9 +1,36 @@
+import type { Metadata } from "next";
+
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://euler.abdullahtech.dev";
 
 export const SITE_NAME = "Euler";
 
 export const SITE_DESCRIPTION =
   "Euler is a battle tested AI assistant designed and developed to help devs manage and review their PRs efficiently";
+
+/**
+ * Shared Open Graph image. LinkedIn (and most crawlers) require an absolute,
+ * publicly reachable URL, so this is built from APP_URL rather than a relative
+ * path.
+ */
+export const OG_IMAGE = {
+  url: `${APP_URL}/og-image.png`,
+  width: 1200,
+  height: 630,
+  alt: `${SITE_NAME} — AI pull request reviewer`,
+} as const;
+
+/**
+ * Base Open Graph metadata shared by every page. Page-level `openGraph` objects
+ * replace (not merge) the layout's, so pages must spread this to keep the image.
+ */
+export const OPEN_GRAPH = {
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  siteName: SITE_NAME,
+  url: APP_URL,
+  type: "website",
+  images: [OG_IMAGE],
+} satisfies NonNullable<Metadata["openGraph"]>;
 
 /**
  * Line-wrapped marketing summary, used for the llms.txt blockquote so it stays

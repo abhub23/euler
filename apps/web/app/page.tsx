@@ -11,13 +11,14 @@ import { SiteMap } from "@/components/map";
 import Navbar from "@/components/navbar";
 import { Heading } from "@/components/text";
 import { DataFlowVisual } from "@/components/data-flow-visual";
-import { APP_URL } from "@/lib/site";
+import { APP_URL, OPEN_GRAPH } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
   openGraph: {
+    ...OPEN_GRAPH,
     url: APP_URL,
   },
 };
